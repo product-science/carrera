@@ -1,0 +1,19 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '--build-arg'
+      - 'VITE_DEFAULT_API_BASE_URL=${_VITE_DEFAULT_API_BASE_URL}'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/carrera-web:${_SHA}'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/carrera-web:latest'
+      - '.'
+images:
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/carrera-web:${_SHA}'
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/carrera-web:latest'
+substitutions:
+  _VITE_DEFAULT_API_BASE_URL: ""
+  _REGION: "us-central1"
+  _REPO: "carrera"
+  _SHA: "dev"

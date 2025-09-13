@@ -1,0 +1,43 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+build/
+coverage/
+.nyc_output/
+
+# TypeScript
+*.tsbuildinfo
+
+# Env files (keep example only)
+.env
+.env.*
+!.env.example
+
+# Keep only one lockfile (we use npm)
+yarn.lock
+pnpm-lock.yaml
+
+# Caches
+.eslintcache
+.cache/
+.turbo/
+.parcel-cache/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+!.vscode/extensions.json
+Thumbs.db
+
+scratch.txt
