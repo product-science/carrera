@@ -36,6 +36,22 @@ async function init() {
 
 app.get("/healthz", (_req, res) => res.json({ ok: true, ready }));
 
+// GET /v1/models — normalize to OpenAI specification
+app.get("/v1/models", async (_req, res) => {
+  if (!ready || !client) return res.status(503).json({ error: { message: "Proxy not ready" } });
+  try {
+    const upstream = await client.models.list();
+    const data = upstream.body.models.map((m: any) => {
+      return { id: m.id, object: "model", owned_by: 'Gonka.AI' };
+    });
+
+    res.setHeader("Content-Type", "application/json; charset=UTF-8");
+    return res.status(200).json({ object: "list", data });
+  } catch (err: any) {
+    return res.status(502).json({ error: { message: String(err?.message || err) } });
+  }
+});
+
 app.post("/v1/chat/completions", async (req, res) => {
   if (!ready || !client) return res.status(503).json({ error: { message: "Proxy not ready" } });
   const body = req.body as ChatCompletionRequest;
